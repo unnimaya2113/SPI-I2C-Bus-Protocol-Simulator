@@ -1,0 +1,207 @@
+SPI AND I2C SIMULATION LOG
+Generated: 2026-12-08 01:04:15
+
+
+--- SPI TRANSACTION ---
+SPI mode: 1 (CPOL=0, CPHA=1)
+Master sends: 165 = 10100101
+Slave responds: 60 = 00111100
+CS: LOW (slave selected)
+Idle clock level (CPOL): 0
+Bit | MOSI (master->slave) | MISO (slave->master) | Clock action
+---------------------------------------------------------------------
+ 1  |          1          |          0          | shift leading, sample trailing
+ 2  |          0          |          0          | shift leading, sample trailing
+ 3  |          1          |          1          | shift leading, sample trailing
+ 4  |          0          |          1          | shift leading, sample trailing
+ 5  |          0          |          1          | shift leading, sample trailing
+ 6  |          1          |          1          | shift leading, sample trailing
+ 7  |          0          |          0          | shift leading, sample trailing
+ 8  |          1          |          0          | shift leading, sample trailing
+Received by master: 60 = 00111100
+CS: HIGH (transaction complete)
+SPI RESULT: SUCCESS - 8 bits transferred in each direction.
+
+--- SPI TRANSACTION ---
+SPI mode: 0 (CPOL=0, CPHA=0)
+Master sends: 165 = 10100101
+Slave responds: 60 = 00111100
+CS: LOW (slave selected)
+Idle clock level (CPOL): 0
+Bit | MOSI (master->slave) | MISO (slave->master) | Clock action
+---------------------------------------------------------------------
+ 1  |          1          |          0          | sample leading, shift trailing
+ 2  |          0          |          0          | sample leading, shift trailing
+ 3  |          1          |          1          | sample leading, shift trailing
+ 4  |          0          |          1          | sample leading, shift trailing
+ 5  |          0          |          1          | sample leading, shift trailing
+ 6  |          1          |          1          | sample leading, shift trailing
+ 7  |          0          |          0          | sample leading, shift trailing
+ 8  |          1          |          0          | sample leading, shift trailing
+Received by master: 60 = 00111100
+CS: HIGH (transaction complete)
+SPI RESULT: SUCCESS - 8 bits transferred in each direction.
+
+--- SPI TRANSACTION ---
+SPI mode: 0 (CPOL=0, CPHA=0)
+Master sends: 160 = 10100000
+Slave responds: 60 = 00111100
+CS: LOW (slave selected)
+Idle clock level (CPOL): 0
+Bit | MOSI (master->slave) | MISO (slave->master) | Clock action
+---------------------------------------------------------------------
+ 1  |          1          |          0          | sample leading, shift trailing
+ 2  |          0          |          0          | sample leading, shift trailing
+ 3  |          1          |          1          | sample leading, shift trailing
+ 4  |          0          |          1          | sample leading, shift trailing
+ 5  |          0          |          1          | sample leading, shift trailing
+ 6  |          0          |          1          | sample leading, shift trailing
+ 7  |          0          |          0          | sample leading, shift trailing
+ 8  |          0          |          0          | sample leading, shift trailing
+Received by master: 60 = 00111100
+CS: HIGH (transaction complete)
+SPI RESULT: SUCCESS - 8 bits transferred in each direction.
+
+--- SPI TRANSACTION ---
+SPI mode: 0 (CPOL=0, CPHA=0)
+Master sends: 165 = 10100101
+Slave responds: 60 = 00111100
+CS: LOW (slave selected)
+Idle clock level (CPOL): 0
+Bit | MOSI (master->slave) | MISO (slave->master) | Clock action
+---------------------------------------------------------------------
+ 1  |          1          |          0          | sample leading, shift trailing
+ 2  |          0          |          0          | sample leading, shift trailing
+ 3  |          1          |          1          | sample leading, shift trailing
+ 4  |          0          |          1          | sample leading, shift trailing
+ 5  |          0          |          1          | sample leading, shift trailing
+ 6  |          1          |          1          | sample leading, shift trailing
+ 7  |          0          |          0          | sample leading, shift trailing
+ 8  |          1          |          0          | sample leading, shift trailing
+Received by master: 60 = 00111100
+CS: HIGH (transaction complete)
+SPI RESULT: SUCCESS - 8 bits transferred in each direction.
+
+--- I2C TRANSACTION ---
+START: SDA changes HIGH->LOW while SCL is HIGH.
+Master sends 7-bit address: 80 = 1010000
+R/W bit: 0 (WRITE)
+Address frame: 10100000
+Slave response: ACK (SDA pulled LOW on acknowledge clock).
+Master sends data: 165 = 10100101
+Slave response: ACK (data accepted).
+STOP: SDA changes LOW->HIGH while SCL is HIGH.
+I2C RESULT: SUCCESS - write transaction completed.
+
+--- I2C TRANSACTION ---
+START: SDA changes HIGH->LOW while SCL is HIGH.
+Master sends 7-bit address: 80 = 1010000
+R/W bit: 1 (READ)
+Address frame: 10100001
+Slave response: ACK (SDA pulled LOW on acknowledge clock).
+Slave sends data: 60 = 00111100
+Master response: NACK (last byte; no more bytes requested).
+STOP: SDA changes LOW->HIGH while SCL is HIGH.
+I2C RESULT: SUCCESS - read transaction completed.
+
+--- DEMO: SPI ---
+SPI mode 0; CS LOW; master sends 0xA5; slave responds 0x3C.
+SPI bit 1: MOSI=1, MISO=0, clock pulse
+SPI bit 2: MOSI=0, MISO=0, clock pulse
+SPI bit 3: MOSI=1, MISO=1, clock pulse
+SPI bit 4: MOSI=0, MISO=1, clock pulse
+SPI bit 5: MOSI=0, MISO=1, clock pulse
+SPI bit 6: MOSI=1, MISO=1, clock pulse
+SPI bit 7: MOSI=0, MISO=0, clock pulse
+SPI bit 8: MOSI=1, MISO=0, clock pulse
+SPI: CS HIGH; transaction complete.
+
+--- DEMO: I2C ---
+I2C START; address 0x50 (7-bit); WRITE bit=0; slave ACK.
+Master sends data 0xA5 (10100101); slave ACK.
+I2C STOP; transaction complete.
+
+--- DEMO: SPI ---
+SPI mode 0; CS LOW; master sends 0xA5; slave responds 0x3C.
+SPI bit 1: MOSI=1, MISO=0, clock pulse
+SPI bit 2: MOSI=0, MISO=0, clock pulse
+SPI bit 3: MOSI=1, MISO=1, clock pulse
+SPI bit 4: MOSI=0, MISO=1, clock pulse
+SPI bit 5: MOSI=0, MISO=1, clock pulse
+SPI bit 6: MOSI=1, MISO=1, clock pulse
+SPI bit 7: MOSI=0, MISO=0, clock pulse
+SPI bit 8: MOSI=1, MISO=0, clock pulse
+SPI: CS HIGH; transaction complete.
+
+--- DEMO: I2C ---
+I2C START; address 0x50 (7-bit); WRITE bit=0; slave ACK.
+Master sends data 0xA5 (10100101); slave ACK.
+I2C STOP; transaction complete.
+
+--- DEMO: SPI ---
+SPI mode 0; CS LOW; master sends 0xA5; slave responds 0x3C.
+SPI bit 1: MOSI=1, MISO=0, clock pulse
+SPI bit 2: MOSI=0, MISO=0, clock pulse
+SPI bit 3: MOSI=1, MISO=1, clock pulse
+SPI bit 4: MOSI=0, MISO=1, clock pulse
+SPI bit 5: MOSI=0, MISO=1, clock pulse
+SPI bit 6: MOSI=1, MISO=1, clock pulse
+SPI bit 7: MOSI=0, MISO=0, clock pulse
+SPI bit 8: MOSI=1, MISO=0, clock pulse
+SPI: CS HIGH; transaction complete.
+
+--- DEMO: I2C ---
+I2C START; address 0x50 (7-bit); WRITE bit=0; slave ACK.
+Master sends data 0xA5 (10100101); slave ACK.
+I2C STOP; transaction complete.
+
+--- DEMO: SPI ---
+SPI mode 0; CS LOW; master sends 0xA5; slave responds 0x3C.
+SPI bit 1: MOSI=1, MISO=0, clock pulse
+SPI bit 2: MOSI=0, MISO=0, clock pulse
+SPI bit 3: MOSI=1, MISO=1, clock pulse
+SPI bit 4: MOSI=0, MISO=1, clock pulse
+SPI bit 5: MOSI=0, MISO=1, clock pulse
+SPI bit 6: MOSI=1, MISO=1, clock pulse
+SPI bit 7: MOSI=0, MISO=0, clock pulse
+SPI bit 8: MOSI=1, MISO=0, clock pulse
+SPI: CS HIGH; transaction complete.
+
+--- DEMO: I2C ---
+I2C START; address 0x50 (7-bit); WRITE bit=0; slave ACK.
+Master sends data 0xA5 (10100101); slave ACK.
+I2C STOP; transaction complete.
+
+--- DEMO: SPI ---
+SPI mode 0; CS LOW; master sends 0xA5; slave responds 0x3C.
+SPI bit 1: MOSI=1, MISO=0, clock pulse
+SPI bit 2: MOSI=0, MISO=0, clock pulse
+SPI bit 3: MOSI=1, MISO=1, clock pulse
+SPI bit 4: MOSI=0, MISO=1, clock pulse
+SPI bit 5: MOSI=0, MISO=1, clock pulse
+SPI bit 6: MOSI=1, MISO=1, clock pulse
+SPI bit 7: MOSI=0, MISO=0, clock pulse
+SPI bit 8: MOSI=1, MISO=0, clock pulse
+SPI: CS HIGH; transaction complete.
+
+--- DEMO: I2C ---
+I2C START; address 0x50 (7-bit); WRITE bit=0; slave ACK.
+Master sends data 0xA5 (10100101); slave ACK.
+I2C STOP; transaction complete.
+
+--- DEMO: SPI ---
+SPI mode 0; CS LOW; master sends 0xA5; slave responds 0x3C.
+SPI bit 1: MOSI=1, MISO=0, clock pulse
+SPI bit 2: MOSI=0, MISO=0, clock pulse
+SPI bit 3: MOSI=1, MISO=1, clock pulse
+SPI bit 4: MOSI=0, MISO=1, clock pulse
+SPI bit 5: MOSI=0, MISO=1, clock pulse
+SPI bit 6: MOSI=1, MISO=1, clock pulse
+SPI bit 7: MOSI=0, MISO=0, clock pulse
+SPI bit 8: MOSI=1, MISO=0, clock pulse
+SPI: CS HIGH; transaction complete.
+
+--- DEMO: I2C ---
+I2C START; address 0x50 (7-bit); WRITE bit=0; slave ACK.
+Master sends data 0xA5 (10100101); slave ACK.
+I2C STOP; transaction complete.

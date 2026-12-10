@@ -1,0 +1,26 @@
+QUICK DEMO INPUTS
+
+A) Automatic demo:
+Run main.py, choose 3. This demonstrates both protocols immediately.
+
+B) SPI:
+Choose 1
+Master data: 165
+Slave response: 60
+Mode: 0
+
+C) I2C write:
+Choose 2
+Address: 80
+Operation: W
+Data: 165
+
+D) I2C read:
+Choose 2
+Address: 80
+Operation: R
+Stored data: 60
+
+E) Save log:
+Choose 4
+Then open simulation_log.txt in the same folder.
